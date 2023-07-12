@@ -1,0 +1,44 @@
+# Byte-compiled / optimized Python files
+_pycache_/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE-specific files
+.idea/
+.vscode/
+*.pydevproject
+*.pyproj
+*.cproject
+*.sln
+*.sublime-project
+*.sublime-workspace
+
+# Logs and databases
+*.log
+*.sqlite3
+
+# Compiled templates
+*.pyc
+*.pyo
+
+# Environment variables file
+.env
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Compiled Python files
+*.pyc
+_pycache_/

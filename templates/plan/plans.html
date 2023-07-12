@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap');
+      .my-border {
+        background:linear-gradient(white, white) padding-box, linear-gradient(to right, darkblue, darkorchid) border-box;
+        border: 5px solid transparent;
+        
+      }
+      .my-button{
+        background:linear-gradient(45deg, #c51de4, #5370d0) !important;
+        color: white;
+        font-weight: 700;
+        font-size: 14px;
+        border: 1px solid white;
+      }
+      .my-icon-color{
+        color: #c51de4;
+      }
+      .font-normal{
+        font-family: 'Montserrat';
+      }
+      .my-font{
+        font-family: 'Montserrat';
+      }
+    </style>
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="{{ url_for('static',filename='../static/plans/images/apple-touch-icon.png') }}"
+      href = "../static/plans/fonts/safari-pinned-tab.svg"
+    />
+    
+    
+    <link rel="mask-icon" href="{{ url_for('static',filename='../static/plans/fonts/safari-pinned-tab.svg') }}" color="#0ed3cf" />
+    <meta name="msapplication-TileColor" content="#0ed3cf" />
+    <meta name="theme-color" content="#0ed3cf" />
+
+    <meta property="og:image" content="images/temp84057-ogimage.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:type" content="image/png" />
+
+    <meta
+      property="og:url"
+      content="https://tailwindcomponents.com/component/price-page/landing"
+    />
+    <meta property="og:title" content="Pricing page techixen" />
+    <meta
+      property="og:description"
+      content="Tailwind CSS pricing page with monthly/annually switch"
+    />
+
+    <title>Pricing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-white-200">
+    <style>
+      [x-cloak] {
+        display: none;
+      }
+    </style>
+
+    <script src="../static/plans/js/alpine.min.js" defer></script>
+
+    <div
+      class="container mx-auto antialiased text-gray-900 bg-white"
+      x-data="setup()"
+    >
+      <main>
+        <div class="text-center">
+          <h1 class="mb-4 text-2xl font-normal md:text-3xl lg:text-4xl" style="margin-top: 80px;">
+            <span class="font-bold">Discover</span> Our <span class="font-semibold">Flexible Subscription</span> Options !
+          </h1>
+          <p class="text-sm font-semibold text-gray-400">
+            Personalize Your Subscription Experience by Choosing from Multiple Plans
+          </p>
+        </div>
+
+        <!-- Plan switch -->
+        <div class="flex items-center justify-center mt-10 space-x-4">
+          <span class="text-base font-medium">Bill Monthly</span>
+          <button
+            class="relative rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+            x-cloak
+            @click="billPlan == 'monthly' ? billPlan = 'annually' : billPlan = 'monthly'"
+          >
+            <div
+              class="w-16 h-8 transition bg-indigo-500 rounded-full shadow-md outline-none"
+            ></div>
+            <div
+              class="absolute inline-flex items-center justify-center w-6 h-6 transition-all duration-200 ease-in-out transform bg-white rounded-full shadow-sm top-1 left-1"
+              :class="{ 'translate-x-0': billPlan == 'monthly', 'translate-x-8': billPlan == 'annually' }"
+            ></div>
+          </button>
+          <span class="text-base font-medium">Bill Annually</span>
+        </div>
+
+        <!-- Plans -->
+        <div
+          class="flex flex-col items-center justify-center mt-16 space-y-8 lg:flex-row lg:items-stretch lg:space-x-8 lg:space-y-0"
+        >
+          <template x-for="(plan, i) in plans" x-key="i">
+            <section
+              class="flex my-border flex-col w-full max-w-sm p-12 space-y-6 bg-white rounded-lg shadow-md"
+            >
+              <!-- Price -->
+              <div class="flex-shrink-0">
+                <span
+                  class="text-4xl font-medium my-font tracking-tight"
+                  :class="plan.name == 'Basic' ? 'text-green-500' : ''"
+                  x-text="`$${billPlan == 'monthly' ? plan.price.monthly : plan.price.annually}`"
+                ></span>
+                <span
+                  class="text-gray-400"
+                  x-text="billPlan == 'monthly' ? '/month' : '/year'"
+                ></span>
+              </div>
+
+              <!--  -->
+              <div class="flex-shrink-0 pb-6 space-y-2 border-b">
+                <h2 class="text-2xl font-normal" x-text="plan.name"></h2>
+                <p class="text-sm text-gray-400" x-text="plan.discretion"></p>
+              </div>
+
+              <!-- Features -->
+              <ul class="flex-1 space-y-4">
+                <template x-for="(feature, i) in plan.features" x-key="i">
+                  <li class="flex items-start">
+                    <svg
+                      class="w-6 h-6 my-icon-color"
+                      aria-hidden="true"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span
+                      class="ml-3 text-base font-medium"
+                      x-text="feature"
+                    ></span>
+                  </li>
+                </template>
+              </ul>
+
+              <!-- Button -->
+              <!-- Button -->
+<div class="flex-shrink-0 pt-4">
+  <form method="POST" action="/plans">
+    <input type="hidden" name="plan_name" :value="plan.name">
+    <button
+      type="submit"
+      class="inline-flex my-button items-center justify-center w-full max-w-xs px-4 py-2 transition-colors border rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+      :class="plan.name == 'Basic' ? 'bg-indigo-500 text-white hover:bg-indigo-700' : 'hover:bg-indigo-500 hover:text-white'"
+      x-text="`Get ${plan.name}`"
+    ></button>
+  </form>
+</div>
+            </section>
+          </template>
+        </div>
+      </main>
+
+    <script>
+      const setup = () => {
+        return {
+          isNavOpen: false,
+
+          billPlan: "monthly",
+
+          plans: [
+            {
+              name: "Free Plan",
+              discretion:
+                "Get started with our free plan and enjoy limited access to VisperAI.",
+              price: {
+                monthly: 0,
+                annually: 0,
+              },
+              features: [
+                "Word Limit - 3,000 words/month",
+                "Access To 25+ AI Templates",],
+            },
+            {
+              name: "Pro Plan",
+              discretion:
+                "Unlock more features and enjoy a generous word count limit per session.",
+              price: {
+                monthly: 9,
+                annually: 99,
+              },
+              features: [
+                "Word Limit - 10,000 words/month",
+                "Visper Chat Playground",
+                "Access To All Templates",
+                "Browser Plugins",
+              ],
+            },
+            {
+              name: "Premium Plan",
+              discretion:
+                "Go all-in. Unleash your potential with our best value Plan.",
+              price: {
+                monthly: 49,
+                annually: 499,
+              },
+              features: [
+                "Word Limit - 1,00,000 words/month",
+                "Visper Chat Playground",
+                "Access To All Templates",
+                "Browser Plugins",
+                "Full Access To Advanced Features",
+              ],
+            },
+          ],
+        };
+      };
+    </script>
+  </body>
+</html>
