@@ -13,6 +13,7 @@ build/
 venv/
 env/
 ENV/
+visperai/
 
 # IDE-specific files
 .idea/
